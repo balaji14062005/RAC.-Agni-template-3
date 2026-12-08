@@ -149,13 +149,54 @@ footer small{display:block;margin-top:var(--s1);font-size:var(--sm);line-height:
 /* Story, card logos, group photo frame */
 .story,.story .w{font-weight:900}.story .w,.story .w.on{color:var(--text)}.story .w.k,.story .w.on.k{color:var(--cran)}
 .clogo{width:100%;max-width:220px;aspect-ratio:1;object-fit:contain;margin:var(--s0) auto 0}
-.frame{width:fit-content;max-width:100%;margin:0 auto var(--s2);padding:clamp(8px,2vw,18px);background:#fff;border:6px solid var(--deep);box-shadow:inset 0 0 0 3px var(--gold),0 20px 40px -20px rgba(12,27,61,.5)}
-.frame img{display:block;max-width:100%;height:auto}
 /* Parent logos shown whole */
 .ph.logo{aspect-ratio:1;border:0;background:#fff}.ph.logo img{object-fit:contain;padding:12px}
 /* Group photo behind the home section, light blue fade */
 .hero{background:linear-gradient(90deg,rgba(12,27,61,.7),rgba(12,27,61,.35) 60%,rgba(12,27,61,.15)),url("Images/Grouppic.jpg") center/cover no-repeat,url("Images/Grouppic.jpeg") center/cover no-repeat,var(--deep)}
 .hero h1,.hero p,.hero .cap,.hero .stats{text-shadow:0 2px 12px rgba(0,0,0,.75)}
+
+/* ===== Enhancements: clear photos on every screen, frame, member cards, lightbox ===== */
+.wall{--tile:clamp(220px,28vw,320px)}
+.wall .ph{width:var(--tile)}
+.row:nth-child(2){left:calc(var(--tile) / -2);width:calc(100% + var(--tile))}
+.card .ph img,.wall .ph img{object-position:center 30%}
+@media(max-width:620px){.card .ph{aspect-ratio:4/3}}
+/* Pop-up photos keep their natural shape (never cropped) */
+.shots{display:block;columns:200px 2;column-gap:10px}
+.shots .ph{display:block;aspect-ratio:auto;margin:0 0 10px;break-inside:avoid;border-radius:12px}
+.shots .ph:not(.ok){display:flex;aspect-ratio:4/3}
+.shots .ph.ok{background:none}
+.shots .ph img{position:static;width:100%;height:auto;object-fit:contain}
+.shots .ph.ok,.wall .ph.ok{cursor:zoom-in}
+/* Group photo picture frame */
+.frame{position:relative;width:fit-content;max-width:min(100%,1000px);margin:0 auto var(--s2);padding:clamp(10px,2.6vw,28px);border:0;border-radius:10px;background:linear-gradient(135deg,#17458f,#0c1b3d 55%,#0e387a);box-shadow:0 30px 60px -28px rgba(12,27,61,.7),inset 0 0 0 1px rgba(255,255,255,.18)}
+.frame::before{content:"";position:absolute;inset:clamp(5px,1.3vw,13px);border:2px solid var(--gold);border-radius:4px;pointer-events:none}
+.frame .mat{background:#fff;padding:clamp(6px,1.6vw,18px);box-shadow:inset 0 0 0 1px var(--line),inset 0 4px 14px rgba(0,0,0,.12);cursor:zoom-in}
+.frame img{display:block;max-width:100%;height:auto;margin:0 auto}
+.frame figcaption{margin-top:clamp(8px,1.6vw,16px);text-align:center;color:var(--gold);font-weight:800;font-size:var(--sm);letter-spacing:.14em;text-transform:uppercase}
+/* Member cards */
+.people{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.mem{display:flex;flex-direction:column;padding:12px 12px 14px;border-radius:22px;background:#fff;box-shadow:0 1px 0 var(--line);transition:transform .25s,box-shadow .25s}
+.mem:hover{transform:translateY(-3px);box-shadow:0 18px 40px -20px rgba(12,27,61,.35)}
+.mem .ph,.mem .pp{width:100%;aspect-ratio:4/5;border-radius:16px;margin-bottom:12px}
+.mem .ph img{object-position:center 20%}
+.mem .pp{display:flex;align-items:center;justify-content:center;font-size:var(--s2);font-weight:800;color:#fff;letter-spacing:-.03em;background:linear-gradient(135deg,var(--blue),var(--cran))}
+.mem b{font-size:var(--s0);line-height:1.2}
+.mem .role{font-size:var(--sm);font-weight:800;color:var(--cran)}
+.soc{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px;min-height:56px}
+.soc a,.soc i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--deep);font:800 13px/1 var(--font)}
+.soc a:hover{background:var(--deep);color:#fff}
+.soc i{opacity:.4;background:none;border:1.5px dashed var(--line);font-style:normal}
+/* Full-screen photo viewer */
+#lb{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0;background:#050914;color:#fff;overflow:hidden}
+#lb[open]{display:flex;align-items:center;justify-content:center}
+#lb::backdrop{background:#000}
+#lb img{max-width:100%;max-height:100dvh;width:auto;height:auto;object-fit:contain;padding:max(64px,env(safe-area-inset-top)) 12px max(56px,env(safe-area-inset-bottom))}
+.lx,.ln{position:absolute;z-index:2;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:28px;line-height:48px;text-align:center}
+.lx{top:max(12px,env(safe-area-inset-top));right:12px}
+.ln{top:50%;margin-top:-24px}.lp{left:10px}.lq{right:10px}
+#lb.one .ln{display:none}
+.lcap{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));padding:0 70px;text-align:center;font-size:var(--sm);color:#c3cde3}
 </style>
 </head>
 <body>
@@ -176,7 +217,7 @@ footer small{display:block;margin-top:var(--s1);font-size:var(--sm);line-height:
   <p>Service Above Self, with 17 projects and counting across Chennai.</p>
   <div class="cta"><a class="btn" href="#projects">Explore our projects</a><a class="btn alt" href="#joinus">Join us</a></div>
   <ul class="stats">
-    <li><b>17</b><span>projects completed</span></li><li><b>11 + 6</b><span>organised, and joined or co-hosted</span></li>
+    <li><b id="st-all">17</b><span>projects completed</span></li><li><b id="st-split">11 + 6</b><span>organised, and joined or co-hosted</span></li>
     <li><b>2,800</b><span>students screened (approx.)</span></li><li><b>1,700</b><span>participants at FIZZ</span></li>
   </ul>
 </div></header>
@@ -223,9 +264,9 @@ footer small{display:block;margin-top:var(--s1);font-size:var(--sm);line-height:
 </div></section>
 
 <section class="ch soft" id="team"><div class="wrap">
-  <figure class="frame"><img src="Images/Grouppic.jpg" alt="Rotaract Club of Agni College of Technology group photo" data-n="0" onerror="var x=['jpeg','JPG','JPEG'][this.dataset.n++];if(x)this.src='Images/Grouppic.'+x;else this.parentNode.hidden=true"></figure>
+  <figure class="frame"><div class="mat"><img src="Images/Grouppic.jpg" alt="Rotaract Club of Agni College of Technology group photo" data-n="0" onerror="var x=['jpeg','JPG','JPEG'][this.dataset.n++];if(x)this.src='Images/Grouppic.'+x;else this.closest('figure').hidden=true"></div><figcaption>Rotaract Club of Agni College of Technology · 2026–27</figcaption></figure>
   <h2>The people behind the impact.</h2>
-  <div class="grid team core" id="lead"></div>
+  <h3 class="tname">Executive board</h3><div class="grid people" id="lead"></div>
   <div id="teams"></div>
 </div></section>
 
@@ -258,6 +299,7 @@ footer small{display:block;margin-top:var(--s1);font-size:var(--sm);line-height:
   <small>© 2026 Rotaract Club of Agni College of Technology · Sponsored by the Rotary Club of Chennai Legends · Rotary International District 3234</small>
 </div></footer>
 
+<dialog id="lb" aria-label="Photo viewer"><button class="lx" data-c aria-label="Close">×</button><button class="ln lp" data-p aria-label="Previous photo">‹</button><img alt=""><button class="ln lq" data-n aria-label="Next photo">›</button><p class="lcap"></p></dialog>
 <dialog id="dlg" aria-label="Project details"></dialog>
 
 <script>
@@ -283,15 +325,27 @@ var P=[
 ['flashback_fiesta','Flashback Fiesta','28 Nov 2026','November','Fellowship','Organiser',US+', sponsored by the Rotary Club of Chennai Legends','Speaker and host: Rtr. Vidhya, Club Service Director.','A stronger sense of belonging and friendship among members. Attendance was not recorded.','An online memory-sharing meet of childhood stories and funny moments.'],
 ['lol_ryla','LoL – RYLA 2.0','29 Nov 2026','November','Fellowship and service','Organiser',US+' with Chennai Legends','12 co-hosting clubs. Chairperson: Rahav Sundarvel. Special Guest: Kutty Gopi.','Thirteen clubs collaborated, and registration contributions will buy toys for children in an orphanage by the end of December 2026.','A one-day youth event with a presidential colouring activity, games, tote bag painting and a DJ session.']
 ];
-/* Exact file names in the Images folder (case matters). Add new photos here. */
-var F={"nyra":["nyra_1.jpeg","nyra_2.jpeg","nyra_3.jpeg"],"aran":["aran_1.jpg","aran_2.jpg","aran_3.JPG"],"no_drug_awareness":["no_drug_awareness_1.jpg","no_drug_awareness_2.jpg","no_drug_awareness_3.jpg"],"begin_workshop":[],"fizz":["fizz_1.jpg.jpeg","fizz_2.jpeg","fizz_3.jpeg"],"blood_bank":["blood_bank_1.jpeg","blood_bank_2.jpeg","blood_bank_3.jpeg"],"medical_screening":["medical_screening_1.jpeg","medical_screening_2.jpg","medical_screening_3.jpg","medical_screening_4.jpg"],"all_is_well":["all_is_well_1.jpeg","all_is_well_2.jpeg","all_is_well_3.jpeg"],"hug_ryla":["hug_ryla_1.jpeg","hug_ryla_2.jpg","hug_ryla_3.jpg","hug_ryla_4.jpg"],"network_effect":[],"anbin_sirippu":["anbin_sirippu_1.jpeg","anbin_sirippu_2.JPG","anbin_sirippu_3.JPG","anbin_sirippu_4.jpg"],"c2c":["c2c_1.jpeg","c2c_2.jpeg"],"stepin":["stepin_1.jpeg","stepin_2.jpg","stepin_3.jpg","stepin_4.jpg"],"connecting_dots":["connecting_dots_1.png","connecting_dots_2.jpg","connecting_dots_3.jpg"],"freelancing_101":["freelancing_101_1.jpg","freelancing_101_2.jpg","freelancing_101_3.jpg"],"flashback_fiesta":["flashback_fiesta_1.jpeg","flashback_fiesta_2.jpeg","flashback_fiesta_3.jpeg"],"lol_ryla":["lol_ryla_1.jpeg","lol_ryla_2.JPG","lol_ryla_3.JPG","lol_ryla_4.JPG"]};
-function shot(k,n,alt){return slot(n?n.split('.')[0]:k,alt,'',n?'Images/'+n:'')}
+/* Exact file names in the Images folder (case matters). A name without an extension (like network_effect_1) is auto-detected: jpg, jpeg, JPG, JPEG, png, PNG or webp. */
+var F={"nyra":["nyra_1.jpeg","nyra_2.jpeg","nyra_3.jpeg"],"aran":["aran_1.jpg","aran_2.jpg","aran_3.JPG"],"no_drug_awareness":["no_drug_awareness_1.jpg","no_drug_awareness_2.jpg","no_drug_awareness_3.jpg"],"begin_workshop":[],"fizz":["fizz_1.jpg.jpeg","fizz_2.jpeg","fizz_3.jpeg"],"blood_bank":["blood_bank_1.jpeg","blood_bank_2.jpeg","blood_bank_3.jpeg"],"medical_screening":["medical_screening_1.jpeg","medical_screening_2.jpg","medical_screening_3.jpg","medical_screening_4.jpg"],"all_is_well":["all_is_well_1.jpeg","all_is_well_2.jpeg","all_is_well_3.jpeg"],"hug_ryla":["hug_ryla_1.jpeg","hug_ryla_2.jpg","hug_ryla_3.jpg","hug_ryla_4.jpg"],"network_effect":["network_effect_1","network_effect_2","network_effect_3"],"anbin_sirippu":["anbin_sirippu_1.jpeg","anbin_sirippu_2.JPG","anbin_sirippu_3.JPG","anbin_sirippu_4.jpg"],"c2c":["c2c_1.jpeg","c2c_2.jpeg"],"stepin":["stepin_1.jpeg","stepin_2.jpg","stepin_3.jpg","stepin_4.jpg"],"connecting_dots":["connecting_dots_1.png","connecting_dots_2.jpg","connecting_dots_3.jpg"],"freelancing_101":["freelancing_101_1.jpg","freelancing_101_2.jpg","freelancing_101_3.jpg"],"flashback_fiesta":["flashback_fiesta_1.jpeg","flashback_fiesta_2.jpeg","flashback_fiesta_3.jpeg"],"lol_ryla":["lol_ryla_1.jpeg","lol_ryla_2.JPG","lol_ryla_3.JPG","lol_ryla_4.JPG"]};
+function shot(k,n,alt){var h=n&&n.indexOf('.')>0;return slot(n?(h?n.split('.')[0]:n):k,alt,'',h?'Images/'+n:'')}
+/* ===================== ADD NEW EVENTS HERE =====================
+   Copy the block below (remove the comment marks), fill it in, put your photos in the Images folder
+   as  <id>_1, <id>_2, <id>_3 ...  (jpg, jpeg, JPG, png or webp all work) and set photos to how many you have.
+   The card, pop-up, filters and the project counts all update by themselves.
+   {id:'my_event',title:'Event name',date:'12 Dec 2026',month:'December',tag:'Community service',role:'Organiser',
+    by:'Rotaract Club of Agni College of Technology',hosts:'Hosts and partners',impact:'What it achieved',
+    about:'One or two lines about the event',photos:3},
+   role: use 'Organiser' for our own events, anything else (Co-host, Collaborating club...) counts as joined. */
+var MORE=[
+];
+MORE.forEach(function(e){P.push([e.id,e.title,e.date,e.month,e.tag,e.role||'Organiser',e.by,e.hosts,e.impact,e.about]);
+ var f=e.photos||[];if(typeof f==='number'){var a=[];for(var q=1;q<=f;q++)a.push(e.id+'_'+q);f=a}F[e.id]=f});
 function slot(k,alt,x,src){return '<figure class="ph'+(x||'')+'" data-key="'+k+'" data-alt="'+alt+'"'+(src?' data-src="'+src+'"':'')+'><figcaption>'+k+'</figcaption></figure>'}
 function load(f){
   if(f.dataset.done)return;f.dataset.done=1;
   var k=f.dataset.key,c=[];
   if(f.dataset.src)c.push(encodeURI(f.dataset.src));
-  else ['jpg','jpeg','JPG','png'].forEach(function(x){c.push('Images/'+k+'.'+x)});
+  else ['jpg','jpeg','JPG','JPEG','png','PNG','webp'].forEach(function(x){c.push('Images/'+k+'.'+x)});
   (function t(i){if(i>=c.length)return;var im=new Image();im.onload=function(){im.alt=f.dataset.alt;f.classList.add('ok');f.insertBefore(im,f.firstChild)};im.onerror=function(){t(i+1)};im.src=c[i]})(0);
 }
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){load(x.target);io.unobserve(x.target)}})},{rootMargin:'400px'}):null;
@@ -323,17 +377,67 @@ g.addEventListener('click',function(e){
 d.addEventListener('click',function(e){if(e.target===d||e.target.hasAttribute('data-x'))d.close()});
 d.addEventListener('close',function(){document.body.classList.remove('lock')});
 
-/* Gallery, parent club, team */
+/* Gallery, parent club */
 var n=[];for(var i=1;i<=15;i++)n.push(i);
 for(i=14;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=n[i];n[i]=n[j];n[j]=x}
 var wall=document.getElementById('gal');
 wall.innerHTML=[0,1,2].map(function(r){var h=n.slice(r*5,r*5+5).map(function(v){return slot('gallery_'+v,'Club moment')}).join('');return '<div class="row"><div class="track">'+h+h+h+h+'</div></div>'}).join('');
 wall.querySelectorAll('.ph').forEach(load);
 document.getElementById('logos').innerHTML=slot('parent_logo_1','Rotary Club of Chennai Legends',' logo','Images/club of chennai legends.jpg')+slot('parent_logo_2','Rotaract Club of Chennai Legends',' logo','Images/parent_1.jpg')+slot('parent_logo_3','District 3234 logos',' logo','district-banners-combined.png');
-document.getElementById('lead').innerHTML=[['Rtr. Madhesh Ravi','President'],['Rtr. Yogeshwaran','Vice President'],['Rtr. Aaruhya Kumar','Secretary'],['Rtr. Sadhana','Joint Secretary'],['Rtr. Mahalakshmi A','Treasurer'],['Rtr. Rahav','PRO'],['Rtr. Vishnu Karnan','Chief Sergeant-at-Arms'],['Rtr. Santhosh','Deputy Sergeant-at-Arms']].map(function(m){return '<div class="box"><b>'+m[0]+'</b><span>'+m[1]+'</span></div>'}).join('');
-document.getElementById('teams').innerHTML=[['Club service','Rtr. Vidhya, director · Rtr. Harish'],['Community service','Rtr. Prajeevan, director · Rtr. Sherin Gritto'],['International service','Rtr. Nethan Reddy, director · Rtr. Manju Shri'],['Professional service','Rtr. Kulothungan, director · Rtr. Balaji'],['Blood bank','Rtr. Mukesh, director · Rtr. Kanha Muduli'],['Creative team','Rtr. Maghalakshmi P, director · Rtr. Sri Durga'],['Editorial team','Rtr. Tamizharasu K, director · Rtr. Tinu Aakash, Rtr. Narendhiran, Rtr. Sudharsan S']].map(function(t){var c={'Club service':'a1','Community service':'a2','Professional service':'a3','International service':'a4'}[t[0]]||'';
-return '<h3 class="tname '+c+'">'+t[0]+'</h3><div class="grid team core">'+t[1].split(/ · |, (?=Rtr)(?!Rtr[^,]*, director)/).reduce(function(o,n){
-if(n==='director')return o;var d=/, director$/.test(n);o.push('<div class="box"><b>'+n.replace(/, director$/,'')+'</b><span>'+(d?'Director':'Member')+'</span></div>');return o},[]).join('')+'</div>'}).join('');
+
+/* ===================== TEAM (edit here) =====================
+   M('Name','Role',{img:'team/name.jpg',linkedin:'https://...',email:'name@mail.com',instagram:'https://...',x:'https://...'})
+   img = a file inside the Images folder (portrait photo, about 4:5). Leave any option out until you have it. */
+var SHOW_EMPTY_LINKS=true; /* true = faint placeholder icons where a link is missing; false = hide them */
+function M(n,r,o){o=o||{};o.n=n;o.r=r;return o}
+var CORE=[M('Rtr. Madhesh Ravi','President'),M('Rtr. Yogeshwaran','Vice President'),M('Rtr. Aaruhya Kumar','Secretary'),M('Rtr. Sadhana','Joint Secretary'),M('Rtr. Mahalakshmi A','Treasurer'),M('Rtr. Rahav','PRO'),M('Rtr. Vishnu Karnan','Chief Sergeant-at-Arms'),M('Rtr. Santhosh','Deputy Sergeant-at-Arms')];
+var TEAMS=[
+['Club service','a1',[M('Rtr. Vidhya','Director'),M('Rtr. Harish','Member')]],
+['Community service','a2',[M('Rtr. Prajeevan','Director'),M('Rtr. Sherin Gritto','Member')]],
+['International service','a4',[M('Rtr. Nethan Reddy','Director'),M('Rtr. Manju Shri','Member')]],
+['Professional service','a3',[M('Rtr. Kulothungan','Director'),M('Rtr. Balaji','Member')]],
+['Blood bank','',[M('Rtr. Mukesh','Director'),M('Rtr. Kanha Muduli','Member')]],
+['Creative team','',[M('Rtr. Maghalakshmi P','Director'),M('Rtr. Sri Durga','Member')]],
+['Editorial team','',[M('Rtr. Tamizharasu K','Director'),M('Rtr. Tinu Aakash','Member'),M('Rtr. Narendhiran','Member'),M('Rtr. Sudharsan S','Member')]]
+];
+var SVG='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">';
+var SOC=[['linkedin','LinkedIn','in'],['email','Email',SVG+'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'],['instagram','Instagram',SVG+'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'],['x','X','X']];
+function card(m){
+ var ini=m.n.replace(/^Rtr\.\s*/,'').split(/\s+/).slice(0,2).map(function(w){return w.charAt(0)}).join('').toUpperCase();
+ var pic=m.img?'<figure class="ph pro" data-key="'+ini+'" data-alt="'+m.n+'" data-src="Images/'+m.img+'"><figcaption>'+ini+'</figcaption></figure>':'<div class="pp">'+ini+'</div>';
+ var soc=SOC.map(function(k){var v=m[k[0]];
+  if(!v)return SHOW_EMPTY_LINKS?'<i title="'+k[1]+'" aria-hidden="true">'+k[2]+'</i>':'';
+  var h=k[0]==='email'&&v.indexOf('mailto:')!==0?'mailto:'+v:v;
+  return '<a href="'+h+'"'+(k[0]==='email'?'':' target="_blank" rel="noopener"')+' aria-label="'+k[1]+': '+m.n+'">'+k[2]+'</a>'}).join('');
+ return '<article class="mem">'+pic+'<b>'+m.n+'</b><span class="role">'+m.r+'</span><div class="soc">'+soc+'</div></article>'}
+document.getElementById('lead').innerHTML=CORE.map(card).join('');
+document.getElementById('teams').innerHTML=TEAMS.map(function(t){return '<h3 class="tname '+t[1]+'">'+t[0]+'</h3><div class="grid people">'+t[2].map(card).join('')+'</div>'}).join('');
+
+/* Project counts update automatically */
+var nOrg=P.filter(function(p){return p[5]==='Organiser'}).length,nJoin=P.length-nOrg;
+document.getElementById('st-all').textContent=P.length;
+document.getElementById('st-split').textContent=nOrg+' + '+nJoin;
+var fb=document.querySelectorAll('#filters button');
+fb[0].textContent='All '+P.length;fb[1].textContent='Organised by us '+nOrg;fb[2].textContent='Joined or co-hosted '+nJoin;
+
+/* Full-screen photo viewer (tap any photo; arrows, swipe and Esc work) */
+var lb=document.getElementById('lb'),li=lb.querySelector('img'),lc=lb.querySelector('.lcap'),ls=[],lx=0,tx=0;
+function lshow(){var s=ls[lx];li.src=s.currentSrc||s.src;li.alt=s.alt||'';lc.textContent=(s.alt||'')+(ls.length>1?' · '+(lx+1)+' / '+ls.length:'');lb.classList.toggle('one',ls.length<2)}
+function lopen(list,from){ls=list;lx=Math.max(0,from);lshow();if(!lb.open){lb.showModal();document.body.classList.add('lock')}}
+function lstep(k){if(ls.length>1){lx=(lx+k+ls.length)%ls.length;lshow()}}
+document.addEventListener('click',function(e){
+ var fr=e.target.closest('.frame .mat');
+ if(fr){var im=fr.querySelector('img');if(im)lopen([im],0);return}
+ var f=e.target.closest('#gal .ph.ok,.shots .ph.ok');if(!f)return;
+ var seen={},list=[];
+ [].forEach.call(f.closest('#gal,.shots').querySelectorAll('.ph.ok img'),function(p){if(!seen[p.src]){seen[p.src]=1;list.push(p)}});
+ lopen(list,list.map(function(p){return p.src}).indexOf(f.querySelector('img').src));
+});
+lb.addEventListener('click',function(e){var t=e.target;if(t===lb||t.hasAttribute('data-c'))lb.close();else if(t.hasAttribute('data-p'))lstep(-1);else if(t.hasAttribute('data-n'))lstep(1)});
+lb.addEventListener('close',function(){if(!d.open)document.body.classList.remove('lock')});
+addEventListener('keydown',function(e){if(!lb.open)return;if(e.key==='ArrowRight')lstep(1);if(e.key==='ArrowLeft')lstep(-1)});
+lb.addEventListener('touchstart',function(e){tx=e.changedTouches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)lstep(dx<0?1:-1)},{passive:true});
 watch(document);
 
 /* Menu */
