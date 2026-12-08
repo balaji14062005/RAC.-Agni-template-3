@@ -146,6 +146,16 @@ footer small{display:block;margin-top:var(--s1);font-size:var(--sm);line-height:
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .row:nth-child(2){position:relative;left:calc(clamp(160px,24vw,280px) / -2);width:calc(100% + clamp(160px,24vw,280px))}
 @media(prefers-reduced-motion:reduce){.track{animation:none}.row{overflow-x:auto}}
+/* Story, card logos, group photo frame */
+.story,.story .w{font-weight:900}.story .w,.story .w.on{color:var(--text)}.story .w.k,.story .w.on.k{color:var(--cran)}
+.clogo{width:100%;max-width:220px;aspect-ratio:1;object-fit:contain;margin:var(--s0) auto 0}
+.frame{width:fit-content;max-width:100%;margin:0 auto var(--s2);padding:clamp(8px,2vw,18px);background:#fff;border:6px solid var(--deep);box-shadow:inset 0 0 0 3px var(--gold),0 20px 40px -20px rgba(12,27,61,.5)}
+.frame img{display:block;max-width:100%;height:auto}
+/* Parent logos shown whole */
+.ph.logo{aspect-ratio:1;border:0;background:#fff}.ph.logo img{object-fit:contain;padding:12px}
+/* Group photo behind the home section, light blue fade */
+.hero{background:linear-gradient(90deg,rgba(12,27,61,.7),rgba(12,27,61,.35) 60%,rgba(12,27,61,.15)),url("Images/Grouppic.jpg") center/cover no-repeat,url("Images/Grouppic.jpeg") center/cover no-repeat,var(--deep)}
+.hero h1,.hero p,.hero .cap,.hero .stats{text-shadow:0 2px 12px rgba(0,0,0,.75)}
 </style>
 </head>
 <body>
@@ -172,11 +182,11 @@ footer small{display:block;margin-top:var(--s1);font-size:var(--sm);line-height:
 </div></header>
 
 <section class="ch" id="about"><div class="wrap">
-  <p class="story" id="lit">It began on 12 July 2026 at an orientation with six other clubs. By 29 November we had run or joined 17 projects. We screened about 2,800 students, stood with twelve clubs at a blood drive, and took Diwali gifts to five care homes.</p>
+  <p class="story" id="lit">It began on 12 July 2026 in Rotaract District 3234, at an orientation with six other clubs. By 29 November we had run or joined 17 projects. We screened about 2,800 students, stood with twelve clubs at a blood drive, and took Diwali gifts to five care homes.</p>
   <div class="grid cards3" style="margin-top:var(--s2)">
-    <div class="box"><small>Rotaract club</small><h3>Rotaract Club of Agni College of Technology</h3><p>Chartered in 2026. Students who turn evenings and weekends into service, learning and fellowship.</p></div>
-    <div class="box"><small>Parent club</small><h3>Rotary Club of Chennai Legends</h3><p>Our sponsor and mentor, present at our orientations, our projects and our meetings.</p></div>
-    <div class="box"><small>Our district</small><h3>Rotaract District 3234</h3><p>Group 4. We build projects alongside clubs from across the district.</p></div>
+    <div class="box"><small>Rotaract club</small><h3>Rotaract Club of Agni College of Technology</h3><p>Chartered in 2026. Students who turn evenings and weekends into service, learning and fellowship.</p><img class="clogo" src="Images/rotaract-%20RAC%20logo.jpg" alt="Our club logo"></div>
+    <div class="box"><small>Parent club</small><h3>Rotary Club of Chennai Legends</h3><p>Our sponsor and mentor, present at our orientations, our projects and our meetings.</p><img class="clogo" src="Images/club%20of%20chennai%20legends.jpg" alt="Rotary Club of Chennai Legends logo"></div>
+    <div class="box"><small>Our district</small><h3>Rotaract District 3234</h3><p>Group 4. We build projects alongside clubs from across the district.</p><img class="clogo" src="Images/Rotaract%20District%203234%20logo.jpg" alt="Rotaract District 3234 logo"></div>
   </div>
 </div></section>
 
@@ -213,6 +223,7 @@ footer small{display:block;margin-top:var(--s1);font-size:var(--sm);line-height:
 </div></section>
 
 <section class="ch soft" id="team"><div class="wrap">
+  <figure class="frame"><img src="Images/Grouppic.jpg" alt="Rotaract Club of Agni College of Technology group photo" data-n="0" onerror="var x=['jpeg','JPG','JPEG'][this.dataset.n++];if(x)this.src='Images/Grouppic.'+x;else this.parentNode.hidden=true"></figure>
   <h2>The people behind the impact.</h2>
   <div class="grid team core" id="lead"></div>
   <div id="teams"></div>
@@ -239,7 +250,7 @@ footer small{display:block;margin-top:var(--s1);font-size:var(--sm);line-height:
 <section class="ch soft"><div class="wrap">
   <h2 style="font-size:var(--s1)">Our parent club: Rotary Club of Chennai Legends.</h2>
   <!-- Logo slots: parent_logo_1, parent_logo_2. Photo slots: parent_1 to parent_3 (in the images folder). -->
-  <div class="logos" id="logos"></div><div class="pics" id="pics"></div>
+  <div class="logos" id="logos"></div>
 </div></section>
 
 <footer><div class="wrap">
@@ -318,8 +329,7 @@ for(i=14;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=n[i];n[i]=n[j];n[j]=x}
 var wall=document.getElementById('gal');
 wall.innerHTML=[0,1,2].map(function(r){var h=n.slice(r*5,r*5+5).map(function(v){return slot('gallery_'+v,'Club moment')}).join('');return '<div class="row"><div class="track">'+h+h+h+h+'</div></div>'}).join('');
 wall.querySelectorAll('.ph').forEach(load);
-document.getElementById('logos').innerHTML=slot('parent_logo_1','Rotary Club of Chennai Legends',' logo','Images/club of chennai legends.jpg')+slot('parent_logo_2','District 3234 logos',' logo','district-banners-combined.png');
-document.getElementById('pics').innerHTML=slot('parent_1','Parent club','','Images/parent_1.jpg');
+document.getElementById('logos').innerHTML=slot('parent_logo_1','Rotary Club of Chennai Legends',' logo','Images/club of chennai legends.jpg')+slot('parent_logo_2','Rotaract Club of Chennai Legends',' logo','Images/parent_1.jpg')+slot('parent_logo_3','District 3234 logos',' logo','district-banners-combined.png');
 document.getElementById('lead').innerHTML=[['Rtr. Madhesh Ravi','President'],['Rtr. Yogeshwaran','Vice President'],['Rtr. Aaruhya Kumar','Secretary'],['Rtr. Sadhana','Joint Secretary'],['Rtr. Mahalakshmi A','Treasurer'],['Rtr. Rahav','PRO'],['Rtr. Vishnu Karnan','Chief Sergeant-at-Arms'],['Rtr. Santhosh','Deputy Sergeant-at-Arms']].map(function(m){return '<div class="box"><b>'+m[0]+'</b><span>'+m[1]+'</span></div>'}).join('');
 document.getElementById('teams').innerHTML=[['Club service','Rtr. Vidhya, director · Rtr. Harish'],['Community service','Rtr. Prajeevan, director · Rtr. Sherin Gritto'],['International service','Rtr. Nethan Reddy, director · Rtr. Manju Shri'],['Professional service','Rtr. Kulothungan, director · Rtr. Balaji'],['Blood bank','Rtr. Mukesh, director · Rtr. Kanha Muduli'],['Creative team','Rtr. Maghalakshmi P, director · Rtr. Sri Durga'],['Editorial team','Rtr. Tamizharasu K, director · Rtr. Tinu Aakash, Rtr. Narendhiran, Rtr. Sudharsan S']].map(function(t){var c={'Club service':'a1','Community service':'a2','Professional service':'a3','International service':'a4'}[t[0]]||'';
 return '<h3 class="tname '+c+'">'+t[0]+'</h3><div class="grid team core">'+t[1].split(/ · |, (?=Rtr)(?!Rtr[^,]*, director)/).reduce(function(o,n){
@@ -332,7 +342,7 @@ bg.addEventListener('click',function(){bg.setAttribute('aria-expanded',m.classLi
 m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
 
 /* Scroll-lit story */
-var el=document.getElementById('lit'),keys=['useful.','2,800','twelve','five'];
+var el=document.getElementById('lit'),keys=['3234,','useful.','2,800','twelve','five'];
 var sp=el.textContent.trim().split(/\s+/).map(function(t){var s=document.createElement('span');s.className='w'+(keys.indexOf(t)>-1?' k':'');s.textContent=t;return s});
 el.textContent='';sp.forEach(function(s){el.appendChild(s);el.appendChild(document.createTextNode(' '))});
 var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
