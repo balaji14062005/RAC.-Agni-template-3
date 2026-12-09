@@ -101,7 +101,7 @@ window.MEMBERS = {
 
     { name: 'Creative team', avenue: '', members: [
       { name: 'Rtr. Maghalakshmi P', role: 'Director',
-      img: 'members/Rtr. Maghalakshmi_P.jpg',
+      img: 'members/Rtr. Maghalakshmi P.jpg',
       linkedin: 'https://www.linkedin.com/in/maghalakshmi-p-478573351',
         instagram: 'https://www.instagram.com/mahaaaaaa_19',
         phone: '+917200795541' },
