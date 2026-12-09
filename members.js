@@ -10,25 +10,30 @@ window.MEMBERS = {
   showEmptyLinks: false,
 
   board: [
-    { name: 'Rtr. Madhesh Ravi', role: 'President' },
+    { name: 'Rtr. Madhesh Ravi', role: 'President',
+      img: 'members/Rtr. Yogeshwaran_B.jpeg',
+      linkedin: 'https://www.linkedin.com/in/madhesh-ravi/',
+      instagram: 'https://www.instagram.com/madhesh_ravii',
+      phone: ' +91 63742 96043'
+    },
 
     { name: 'Rtr. Yogeshwaran B', role: 'Vice President',
       img: 'members/Rtr. Yogeshwaran_B.jpeg',
       linkedin: 'https://www.linkedin.com/in/yogeshwaranbalamurugan',
       instagram: 'https://www.instagram.com/_.king._.of._.dream._',
       email: 'yogeshwaranbalamurugan5@gmail.com',
-      phone: '+919944472105' },
+      phone: '+91 99444 72105' },
 
     { name: 'Rtr. Aaruhya Kumar', role: 'Secretary',
       img: 'members/Rtr. Aaruhya kumar.jpg',
       linkedin: 'https://www.linkedin.com/in/aaruhya-kumar-1287b9329',
       instagram: 'https://www.instagram.com/justt.aru_022',
-      phone: '+919344531196' },
+      phone: '+91 93445 31196' },
 
     { name: 'Rtr. Sadhana M', role: 'Joint Secretary',
       linkedin: 'https://www.linkedin.com/in/sadhana-murugan-ab2247326',
       instagram: 'https://www.instagram.com/sadhh__1011',
-      phone: '+917305672556' },
+      phone: '+91 73056 72556' },
 
     { name: 'Rtr. Mahalakshmi A', role: 'Treasurer' },
 
@@ -36,19 +41,19 @@ window.MEMBERS = {
       img: 'members/Rtr. Rahav.jpg',
       linkedin: 'https://www.linkedin.com/in/rahav-sudarvel-751a55321',
       instagram: 'https://www.instagram.com/rahhhav._',
-      phone: '+919150789356' },
+      phone: '+91 91507 89356' },
 
     { name: 'Rtr. Nitheeshwar R', role: 'Associate PRO',
       img: 'members/Rtr. Nitheeshwar.jpg',
       linkedin: 'https://www.linkedin.com/in/nitheeshwar-7000a5381',
       instagram: 'https://www.instagram.com/_.nxtheesh._',
-      phone: '+918754436350' },
+      phone: '+91 87544 36350' },
 
     { name: 'Rtr. Vishnu Karnan', role: 'Chief Sergeant-at-Arms',
-      img: 'members/Rtr. Vishnu Karnan.jpg',
+      img: 'members/Rtr. Vishnu Karnan.jpeg',
       linkedin: 'https://www.linkedin.com/in/vishnu-k-422189375',
       instagram: 'https://www.instagram.com/_vishnu._.24',
-      phone: '+916392919650' },
+      phone: '+91 63929 19650' },
 
     { name: 'Rtr. Santhosh', role: 'Deputy Sergeant-at-Arms' }
   ],
@@ -58,23 +63,28 @@ window.MEMBERS = {
       { name: 'Rtr. Vidhya S', role: 'Director',
         linkedin: 'https://www.linkedin.com/in/s-vidhya-thilaga-a0a657315',
         instagram: 'https://www.instagram.com/vidhya_lovely_07',
-        phone: '+917092373435' },
+        phone: '+91 70923 73435' },
 
       { name: 'Rtr. Harish', role: 'Associate' }
     ]},
 
     { name: 'Community service', avenue: 'a2', members: [
       { name: 'Rtr. Prajeevan', role: 'Director',
-      img: 'members/Rtr. Prajeevan.jpg',
-      linkedin: 'https://www.linkedin.com/in/prajeevan',
+        img: 'members/Rtr. Prajeevan.jpg',
+        linkedin: 'https://www.linkedin.com/in/prajeevan',
         instagram: 'https://www.instagram.com/nonpareil.era',
-        phone: '+919342447697' },
+        phone: '+91 93424 47697' },
 
       { name: 'Rtr. Sherin Gritto', role: 'Associate' }
     ]},
 
     { name: 'International service', avenue: 'a4', members: [
-      { name: 'Rtr. Nethan Reddy', role: 'Director' },
+      { name: 'Rtr. Nethan Reddy', role: 'Director',
+        img: 'members/Rtr. Nethan Reddy P.jpeg',
+        linkedin: 'https://www.linkedin.com/in/nethan-reddy-p-/',
+        instagram: 'https://www.instagram.com/mr._.nethan',
+        phone: ' +91 73387 33276'
+      },
 
       { name: 'Rtr. Manju Shri', role: 'Associate' }
     ]},
@@ -84,7 +94,7 @@ window.MEMBERS = {
       img: 'members/Rtr. Kulothungan_U_G.jpg',
       linkedin: 'https://www.linkedin.com/in/kulothunganug',
         instagram: 'https://www.instagram.com/kulothunganug',
-        phone: '+918939085310' },
+        phone: '+91 89390 85310' },
 
       { name: 'Rtr. Balaji Kolla', role: 'Associate',
         img: 'members/Rtr. Balaji.jpg',
@@ -104,12 +114,12 @@ window.MEMBERS = {
       img: 'members/Rtr. Maghalakshmi P.jpg',
       linkedin: 'https://www.linkedin.com/in/maghalakshmi-p-478573351',
         instagram: 'https://www.instagram.com/mahaaaaaa_19',
-        phone: '+917200795541' },
+        phone: '+91 72007 95541' },
 
       { name: 'Rtr. Sri Durga K', role: 'Associate',
         linkedin: 'https://www.linkedin.com/in/sri-durga-kanniyappan-32053536b',
         instagram: 'https://www.instagram.com/srij_23',
-        phone: '+916381164924' }
+        phone: '+91 63811 64924' }
     ]},
 
     { name: 'Editorial team', avenue: '', members: [
