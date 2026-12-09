@@ -13,12 +13,14 @@ window.MEMBERS = {
     { name: 'Rtr. Madhesh Ravi', role: 'President' },
 
     { name: 'Rtr. Yogeshwaran B', role: 'Vice President',
+      img: 'members/Rtr. Yogeshwaran_B.jpeg',
       linkedin: 'https://www.linkedin.com/in/yogeshwaranbalamurugan',
       instagram: 'https://www.instagram.com/_.king._.of._.dream._',
       email: 'yogeshwaranbalamurugan5@gmail.com',
       phone: '+919944472105' },
 
     { name: 'Rtr. Aaruhya Kumar', role: 'Secretary',
+      img: 'members/Rtr. Aaruhya kumar.jpg',
       linkedin: 'https://www.linkedin.com/in/aaruhya-kumar-1287b9329',
       instagram: 'https://www.instagram.com/justt.aru_022',
       phone: '+919344531196' },
@@ -31,16 +33,19 @@ window.MEMBERS = {
     { name: 'Rtr. Mahalakshmi A', role: 'Treasurer' },
 
     { name: 'Rtr. Rahav S', role: 'PRO',
+      img: 'members/Rtr. Rahav.jpg',
       linkedin: 'https://www.linkedin.com/in/rahav-sudarvel-751a55321',
       instagram: 'https://www.instagram.com/rahhhav._',
       phone: '+919150789356' },
 
     { name: 'Rtr. Nitheeshwar R', role: 'Associate PRO',
+      img: 'members/Rtr. Nitheeshwar.jpg',
       linkedin: 'https://www.linkedin.com/in/nitheeshwar-7000a5381',
       instagram: 'https://www.instagram.com/_.nxtheesh._',
       phone: '+918754436350' },
 
     { name: 'Rtr. Vishnu Karnan', role: 'Chief Sergeant-at-Arms',
+      img: 'members/Rtr. Vishnu Karnan.jpg',
       linkedin: 'https://www.linkedin.com/in/vishnu-k-422189375',
       instagram: 'https://www.instagram.com/_vishnu._.24',
       phone: '+916392919650' },
@@ -60,7 +65,8 @@ window.MEMBERS = {
 
     { name: 'Community service', avenue: 'a2', members: [
       { name: 'Rtr. Prajeevan', role: 'Director',
-        linkedin: 'https://www.linkedin.com/in/prajeevan',
+      img: 'members/Rtr. Prajeevan.jpg',
+      linkedin: 'https://www.linkedin.com/in/prajeevan',
         instagram: 'https://www.instagram.com/nonpareil.era',
         phone: '+919342447697' },
 
@@ -75,7 +81,8 @@ window.MEMBERS = {
 
     { name: 'Professional service', avenue: 'a3', members: [
       { name: 'Rtr. Kulothungan U G', role: 'Director',
-        linkedin: 'https://www.linkedin.com/in/kulothunganug',
+      img: 'members/Rtr. Kulothungan_U_G.jpg',
+      linkedin: 'https://www.linkedin.com/in/kulothunganug',
         instagram: 'https://www.instagram.com/kulothunganug',
         phone: '+918939085310' },
 
@@ -94,7 +101,8 @@ window.MEMBERS = {
 
     { name: 'Creative team', avenue: '', members: [
       { name: 'Rtr. Maghalakshmi P', role: 'Director',
-        linkedin: 'https://www.linkedin.com/in/maghalakshmi-p-478573351',
+      img: 'members/Rtr. Maghalakshmi_P.jpg',
+      linkedin: 'https://www.linkedin.com/in/maghalakshmi-p-478573351',
         instagram: 'https://www.instagram.com/mahaaaaaa_19',
         phone: '+917200795541' },
 
