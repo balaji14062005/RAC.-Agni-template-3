@@ -44,7 +44,7 @@ window.MEMBERS = {
       phone: '+91 91507 89356' },
 
     { name: 'Rtr. Nitheeshwar R', role: 'Associate PRO',
-      img: 'members/Rtr. Nitheeshwar.jpg',
+      img: 'members/Rtr. Nitheeshwar.png',
       linkedin: 'https://www.linkedin.com/in/nitheeshwar-7000a5381',
       instagram: 'https://www.instagram.com/_.nxtheesh._',
       phone: '+91 87544 36350' },
