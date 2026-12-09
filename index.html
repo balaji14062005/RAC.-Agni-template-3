@@ -214,7 +214,7 @@ footer small{display:block;margin-top:var(--s1);font-size:var(--sm);line-height:
   <img class="logo" src="rotaract-logo.jpg" alt="Club logo">
   <span class="cap">Rotaract Club of Agni College of Technology · RID 3234 · 2026–27</span>
   <h1>Young people. Real work.</h1>
-  <p>Service Above Self, with 17 projects and counting across Chennai.</p>
+  <p>Service Above Self, with <span id="st-hero">17</span> projects and counting across Chennai.</p>
   <div class="cta"><a class="btn" href="#projects">Explore our projects</a><a class="btn alt" href="#joinus">Join us</a></div>
   <ul class="stats">
     <li><b id="st-all">17</b><span>projects completed</span></li><li><b id="st-split">11 + 6</b><span>organised, and joined or co-hosted</span></li>
@@ -226,7 +226,7 @@ footer small{display:block;margin-top:var(--s1);font-size:var(--sm);line-height:
   <p class="story" id="lit">It began on 12 July 2026 in Rotaract District 3234, at an orientation with six other clubs. By 29 November we had run or joined 17 projects. We screened about 2,800 students, stood with twelve clubs at a blood drive, and took Diwali gifts to five care homes.</p>
   <div class="grid cards3" style="margin-top:var(--s2)">
     <div class="box"><small>Rotaract club</small><h3>Rotaract Club of Agni College of Technology</h3><p>Chartered in 2026. Students who turn evenings and weekends into service, learning and fellowship.</p><img class="clogo" src="Images/rotaract-%20RAC%20logo.jpg" alt="Our club logo"></div>
-    <div class="box"><small>Parent club</small><h3>Rotary Club of Chennai Legends</h3><p>Our sponsor and mentor, present at our orientations, our projects and our meetings.</p><img class="clogo" src="Images/club%20of%20chennai%20legends.jpg" alt="Rotary Club of Chennai Legends logo"></div>
+    <div class="box"><small>Parent club</small><h3>Rotary Club of Chennai Legends</h3><p>Our sponsor and mentor, present at our orientations, our projects and our meetings.</p><img class="clogo" src="Images/parent_1.jpg" alt="Chennai Legends logo"></div>
     <div class="box"><small>Our district</small><h3>Rotaract District 3234</h3><p>Group 4. We build projects alongside clubs from across the district.</p><img class="clogo" src="Images/Rotaract%20District%203234%20logo.jpg" alt="Rotaract District 3234 logo"></div>
   </div>
 </div></section>
@@ -289,8 +289,7 @@ footer small{display:block;margin-top:var(--s1);font-size:var(--sm);line-height:
 
 <section class="ch soft"><div class="wrap">
   <h2 style="font-size:var(--s1)">Our parent club: Rotary Club of Chennai Legends.</h2>
-  <!-- Logo slots: parent_logo_1, parent_logo_2. Photo slots: parent_1 to parent_3 (in the images folder). -->
-  <div class="logos" id="logos"></div>
+  <img src="Images/parent_1.jpg" alt="Chennai Legends logo" style="display:block;width:100%;max-width:360px;margin:var(--s0) auto 0;background:#fff">
 </div></section>
 
 <footer><div class="wrap">
@@ -301,43 +300,15 @@ footer small{display:block;margin-top:var(--s1);font-size:var(--sm);line-height:
 <dialog id="lb" aria-label="Photo viewer"><button class="lx" data-c aria-label="Close">×</button><button class="ln lp" data-p aria-label="Previous photo">‹</button><img alt=""><button class="ln lq" data-n aria-label="Next photo">›</button><p class="lcap"></p></dialog>
 <dialog id="dlg" aria-label="Project details"></dialog>
 
+<script src="events.js"></script>
 <script>
 (function(){
 var US='Rotaract Club of Agni College of Technology';
-/* [key, name, date, month, avenue, role, organiser, hosts, impact, description] */
-var P=[
-['nyra','NYRA – Club Orientation','12 Jul 2026','July','Orientation','Collaborating club','Rotaract Club of Chennai Legends','Joined by the Rotaract Clubs of Chennai Premier, Chennai Genesis, Loyola, Saveetha School of Management and WCC. Speakers: Rtr. Gobinath and Rtr. PP. PHF. Yashini Raja. Our co-chairperson: Rtr. Vidhya.','Seven Rotaract clubs together. New members gained clear awareness of Rotaract’s purpose and avenues, new friendships and a base for inter-club collaboration.','The club orientation for newly joined Rotaractors and college students at Dr. M.G.R. Janaki College, with sessions on the basics and avenues of Rotaract.'],
-['aran','ARAN – Installation Ceremony','1 Aug 2026','August','Club service','Organiser',US,'Chief Guest: Dean Dr. A. Kalaimurgan. Held in the Seminar Hall, Agni College of Technology.','37 members attended. The new Charter Board was installed and the 2026–27 Rotaract year formally began.','The formal installation of the new Charter Board under the theme “Legacy Begins Here”.'],
-['no_drug_awareness','No Drug Awareness Campaign','7 Aug 2026','August','Community service','Organiser',US,'Green Rotaractors presented the charts and displays. Local police personnel attended and appreciated the effort.','A campus-wide campaign. Students were encouraged to make healthier choices and push for a drug-free campus.','A campus-wide march under the line “Awareness Begins With Us”, ending at the Central Entrance.'],
-['begin_workshop','Begin Workshop','27–28 Aug 2026','August','Workshop','Organiser',US,'Chairperson: Rtr. Vishnu Karnan. Speakers: Rtr. Madhesh Ravi, Rtr. Aaruhya Kumar, Rtr. Yogeshwaran B, Rtr. Rahav S and Rtr. Sadhana M.','About 700 students reached over two days, with awareness of Rotaract, hackathons, placements and project-based learning.','A two-day workshop on opportunities within and beyond the curriculum, from Rotaract and community service to hackathons and placements.'],
-['fizz','FIZZ – Culturals for a Cause','31 Aug 2026','August','Club and community service','Supporting club','Rotaract Club of Madras, sponsored by the Rotary Club of Madras','One of 14 co-host clubs, including Jeppiaar Engineering College, Women’s Christian College, Loyola College and VMRF. Venue: Santhome Matriculation Higher Secondary School.','1,700 participants, 60+ beneficiaries of Wheels of Love wheelchair donations, and a net income of ₹4,50,000.','An inter-collegiate cultural evening of competitions and performances in support of Wheels of Love.'],
-['blood_bank','Blood Bank – Blood Donation Camp','6 Sep 2026','September','Community service','Co-host','Rotaract Club of Madras Millennia, sponsored by the Rotary Club of Chennai Hallmark','Twelve clubs including Madras Gold Coast, Madras Steps, Chennai Premier and Chennai Bullionaires. We were represented by Rtr. Madhesh Ravi.','Twelve Rotaract clubs of District 3234 united for one life-saving cause and wider awareness of voluntary blood donation.','A district-level voluntary blood donation camp at Rosily Higher Secondary School, Chitlapakkam.'],
-['medical_screening','Medical Screening Camp','5–9 Oct 2026','October','Community service','Organiser',US,'Held on the Agni College of Technology campus for students of years 1 to 4.','About 2,800 students screened. Potential health concerns were identified early through screening and doctor assessment.','Five days of check-ups: height and weight, blood pressure, blood sugar, eye and ear screening, and doctor consultation.'],
-['all_is_well','All Is Well','14 Oct 2026','October','Mental health','Collaborating club','Rotaract Club of Chennai Legends','With the Rotaract Club of AM Jain College Shift II. Speaker: Rtr. Pretthe U. Our co-chairperson: Rtr. Sri Durga.','50 participants online, and an open conversation that mental health deserves attention, free of stigma.','An online session, “Your 20’s, Your Peace”, on managing stress and anxiety with a step-by-step framework.'],
-['hug_ryla','HUG RYLA 6.0','24–25 Oct 2026','October','Leadership','Co-host','Rotaract Club of Ambattur','Co-hosted with the Rotaract Club of Hindustan College of Arts and Science. Our co-chairman: Rtr. P Nethan Reddy. Venue: Hindustan College, Kelambakkam.','50 Rylarians from Chennai, Tiruppur and Dindigul gained stronger teamwork, decision-making and project-planning skills.','A two-day residential leadership conclave with a keynote panel, project planning workshop, TED Talk and the reflective “THE HUG” session.'],
-['network_effect','The Network Effect','31 Oct 2026','October','Professional service','Co-host','Rotaract Club of SRM Easwari with our club','Chairperson: Rtr. Mohamed Fahad. Co-chairpersons: Rtr. Kaviya and Rtr. Madhesh Ravi.','100 participants (10 from our club, 90 from other clubs) and 10 man-hours, at no cost.','An online session on building meaningful connections and sharing ideas and opportunities through networking.'],
-['anbin_sirippu','Anbin Sirippu','5–6 Nov 2026','November','Community service','Organiser',US+', sponsored by the Rotary Club of Chennai Legends','Chairperson: Rtr. Prajeevan. Project Secretary: Rtr. Sadhana. Supported by Green Rotaractors.','About 250 people across five institutions, with 15 volunteers on day one and 13 on day two.','Diwali-season visits to Annai Illam, Cheshire Home, Sakthi Adhavargal Illam, Anna Theresa Foundation and The Young Development Home, with gifts, snacks and games.'],
-['c2c','C2C – Campus Cleaning Drive','16 Nov 2026','November','Environment','Organiser',US,'Chairperson: Nitheeshwar. Rotaract members and student volunteers.','Scattered plastic waste collected, cleaner campus areas and greater environmental awareness among volunteers.','A Clean and Green Campus drive covering walkways, parking areas, bus surroundings and common areas.'],
-['stepin','StepIn – Green Rotaractors Orientation','20 Nov 2026','November','Orientation','Organiser',US,'Speakers: Rtn. Kumar Rajendiran (Rotary Club of Chennai Legends) and Rtr. Deepak R (Rotaract Club of Ambattur).','70 participants gained a foundation in Rotary, Rotaract, CSR and project planning.','An orientation for Green Rotaractors on the Rotary–Rotaract relationship, CSR projects and planning impactful projects.'],
-['connecting_dots','The Connecting Dots','25 Nov 2026','November','Fellowship','Organiser',US+', sponsored by the Rotary Club of Chennai Legends','Facilitator: Rtr. Sri Durga K, who also shared the Rotaract journey of Rtn. Mudharanandham.','34 Rotaractors, especially new members, built confidence and stronger friendships.','An online ice-breaker with one message: make sure nobody feels like a stranger.'],
-['freelancing_101','Freelancing 101','27 Nov 2026','November','Professional service','Organiser',US+', sponsored by the Rotary Club of Chennai Legends','Speaker: Rtr. Kulothungan, Professional Services Director. Host: Rtr. Balaji Kolla.','23 students and Rotaractors learned to identify skills they can offer and how to verify clients and set payment terms.','An online workshop on what freelancing is, where to find clients and a five-step guide to a first client.'],
-['flashback_fiesta','Flashback Fiesta','28 Nov 2026','November','Fellowship','Organiser',US+', sponsored by the Rotary Club of Chennai Legends','Speaker and host: Rtr. Vidhya, Club Service Director.','A stronger sense of belonging and friendship among members. Attendance was not recorded.','An online memory-sharing meet of childhood stories and funny moments.'],
-['lol_ryla','LoL – RYLA 2.0','29 Nov 2026','November','Fellowship and service','Organiser',US+' with Chennai Legends','12 co-hosting clubs. Chairperson: Rahav Sundarvel. Special Guest: Kutty Gopi.','Thirteen clubs collaborated, and registration contributions will buy toys for children in an orphanage by the end of December 2026.','A one-day youth event with a presidential colouring activity, games, tote bag painting and a DJ session.']
-];
-/* Exact file names in the Images folder (case matters). A name without an extension (like network_effect_1) is auto-detected: jpg, jpeg, JPG, JPEG, png, PNG or webp. */
-var F={"nyra":["nyra_1.jpeg","nyra_2.jpeg","nyra_3.jpeg"],"aran":["aran_1.jpg","aran_2.jpg","aran_3.JPG"],"no_drug_awareness":["no_drug_awareness_1.jpg","no_drug_awareness_2.jpg","no_drug_awareness_3.jpg"],"begin_workshop":[],"fizz":["fizz_1.jpg.jpeg","fizz_2.jpeg","fizz_3.jpeg"],"blood_bank":["blood_bank_1.jpeg","blood_bank_2.jpeg","blood_bank_3.jpeg"],"medical_screening":["medical_screening_1.jpeg","medical_screening_2.jpg","medical_screening_3.jpg","medical_screening_4.jpg"],"all_is_well":["all_is_well_1.jpeg","all_is_well_2.jpeg","all_is_well_3.jpeg"],"hug_ryla":["hug_ryla_1.jpeg","hug_ryla_2.jpg","hug_ryla_3.jpg","hug_ryla_4.jpg"],"network_effect":["network_effect_1","network_effect_2","network_effect_3"],"anbin_sirippu":["anbin_sirippu_1.jpeg","anbin_sirippu_2.JPG","anbin_sirippu_3.JPG","anbin_sirippu_4.jpg"],"c2c":["c2c_1.jpeg","c2c_2.jpeg"],"stepin":["stepin_1.jpeg","stepin_2.jpg","stepin_3.jpg","stepin_4.jpg"],"connecting_dots":["connecting_dots_1.png","connecting_dots_2.jpg","connecting_dots_3.jpg"],"freelancing_101":["freelancing_101_1.jpg","freelancing_101_2.jpg","freelancing_101_3.jpg"],"flashback_fiesta":["flashback_fiesta_1.jpeg","flashback_fiesta_2.jpeg","flashback_fiesta_3.jpeg"],"lol_ryla":["lol_ryla_1.jpeg","lol_ryla_2.JPG","lol_ryla_3.JPG","lol_ryla_4.JPG"]};
+var P=[],F={};
+
 function shot(k,n,alt){var h=n&&n.indexOf('.')>0;return slot(n?(h?n.split('.')[0]:n):k,alt,'',h?'Images/'+n:'')}
-/* ===================== ADD NEW EVENTS HERE =====================
-   Copy the block below (remove the comment marks), fill it in, put your photos in the Images folder
-   as  <id>_1, <id>_2, <id>_3 ...  (jpg, jpeg, JPG, png or webp all work) and set photos to how many you have.
-   The card, pop-up, filters and the project counts all update by themselves.
-   {id:'my_event',title:'Event name',date:'12 Dec 2026',month:'December',tag:'Community service',role:'Organiser',
-    by:'Rotaract Club of Agni College of Technology',hosts:'Hosts and partners',impact:'What it achieved',
-    about:'One or two lines about the event',photos:3},
-   role: use 'Organiser' for our own events, anything else (Co-host, Collaborating club...) counts as joined. */
-var MORE=[
-];
-MORE.forEach(function(e){P.push([e.id,e.title,e.date,e.month,e.tag,e.role||'Organiser',e.by,e.hosts,e.impact,e.about]);
+/* Events are listed in events.js */
+(window.EVENTS||[]).forEach(function(e){P.push([e.id,e.title,e.date,e.month,e.tag,e.role||'Organiser',e.by,e.hosts,e.impact,e.about]);
  var f=e.photos||[];if(typeof f==='number'){var a=[];for(var q=1;q<=f;q++)a.push(e.id+'_'+q);f=a}F[e.id]=f});
 function slot(k,alt,x,src){return '<figure class="ph'+(x||'')+'" data-key="'+k+'" data-alt="'+alt+'"'+(src?' data-src="'+src+'"':'')+'><figcaption>'+k+'</figcaption></figure>'}
 function load(f){
@@ -382,7 +353,6 @@ for(i=14;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=n[i];n[i]=n[j];n[j]=x}
 var wall=document.getElementById('gal');
 wall.innerHTML=[0,1,2].map(function(r){var h=n.slice(r*5,r*5+5).map(function(v){return slot('gallery_'+v,'Club moment')}).join('');return '<div class="row"><div class="track">'+h+h+h+h+'</div></div>'}).join('');
 wall.querySelectorAll('.ph').forEach(load);
-document.getElementById('logos').innerHTML=slot('parent_logo_1','Rotary Club of Chennai Legends',' logo','Images/club of chennai legends.jpg')+slot('parent_logo_2','Rotaract Club of Chennai Legends',' logo','Images/parent_1.jpg')+slot('parent_logo_3','District 3234 logos',' logo','district-banners-combined.png');
 
 /* ===================== TEAM (edit here) =====================
    M('Name','Role',{img:'team/name.jpg',linkedin:'https://...',email:'name@mail.com',instagram:'https://...',x:'https://...'})
@@ -414,6 +384,7 @@ document.getElementById('teams').innerHTML=TEAMS.map(function(t){return '<h3 cla
 
 /* Project counts update automatically */
 var nOrg=P.filter(function(p){return p[5]==='Organiser'}).length,nJoin=P.length-nOrg;
+document.getElementById('st-hero').textContent=P.length;
 document.getElementById('st-all').textContent=P.length;
 document.getElementById('st-split').textContent=nOrg+' + '+nJoin;
 var fb=document.querySelectorAll('#filters button');
