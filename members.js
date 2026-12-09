@@ -197,6 +197,9 @@ footer small{display:block;margin-top:var(--s1);font-size:var(--sm);line-height:
 .ln{top:50%;margin-top:-24px}.lp{left:10px}.lq{right:10px}
 #lb.one .ln{display:none}
 .lcap{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));padding:0 70px;text-align:center;font-size:var(--sm);color:#c3cde3}
+/* Members without a photo keep the initials look */
+.mem .ph:not(.ok){background:linear-gradient(135deg,var(--blue),var(--cran));border:0}
+.mem .ph:not(.ok) figcaption{color:#fff;font-size:var(--s2);font-weight:800}
 </style>
 </head>
 <body>
@@ -361,15 +364,18 @@ var MB=window.MEMBERS||{board:[],teams:[]};
 var SHOW_EMPTY_LINKS=MB.showEmptyLinks!==false;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var SVG='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">';
-var SOC=[['linkedin','LinkedIn','in'],['email','Email',SVG+'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'],['instagram','Instagram',SVG+'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'],['x','X','X']];
+var SOC=[['linkedin','LinkedIn','in'],['instagram','Instagram',SVG+'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'],['email','Email',SVG+'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'],['phone','Phone',SVG+'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>'],['x','X','X'],['github','GitHub','GH'],['facebook','Facebook','f'],['youtube','YouTube','YT'],['whatsapp','WhatsApp','WA'],['website','Website',SVG+'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>']];
+function slug(n){return String(n||'').replace(/^Rtr\.\s*/i,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
 function card(m){
  var name=esc(m.name);
  var ini=String(m.name||'').replace(/^Rtr\.\s*/,'').split(/\s+/).slice(0,2).map(function(w){return w.charAt(0)}).join('').toUpperCase();
- var pic=m.img?'<figure class="ph pro" data-key="'+esc(ini)+'" data-alt="'+name+'" data-src="Images/'+esc(m.img)+'"><figcaption>'+esc(ini)+'</figcaption></figure>':'<div class="pp">'+esc(ini)+'</div>';
+ var pic=m.img
+ ?'<figure class="ph pro" data-key="'+esc(ini)+'" data-alt="'+name+'" data-src="Images/'+esc(m.img)+'"><figcaption>'+esc(ini)+'</figcaption></figure>'
+ :'<figure class="ph pro" data-key="members/'+slug(m.name)+'" data-alt="'+name+'"><figcaption>'+esc(ini)+'</figcaption></figure>';
  var soc=SOC.map(function(k){var v=m[k[0]];
   if(!v)return SHOW_EMPTY_LINKS?'<i title="'+k[1]+'" aria-hidden="true">'+k[2]+'</i>':'';
-  var h=k[0]==='email'&&v.indexOf('mailto:')!==0?'mailto:'+v:v;
-  return '<a href="'+esc(h)+'"'+(k[0]==='email'?'':' target="_blank" rel="noopener"')+' aria-label="'+k[1]+': '+name+'">'+k[2]+'</a>'}).join('');
+  var h=k[0]==='email'&&v.indexOf('mailto:')!==0?'mailto:'+v:k[0]==='phone'&&v.indexOf('tel:')!==0?'tel:'+String(v).replace(/[^\d+]/g,''):v;
+  return '<a href="'+esc(h)+'"'+(k[0]==='email'||k[0]==='phone'?'':' target="_blank" rel="noopener"')+' aria-label="'+k[1]+': '+name+'">'+k[2]+'</a>'}).join('');
  return '<article class="mem">'+pic+'<b>'+name+'</b><span class="role">'+esc(m.role)+'</span><div class="soc">'+soc+'</div></article>'}
 document.getElementById('lead').innerHTML=(MB.board||[]).map(card).join('');
 document.getElementById('teams').innerHTML=(MB.teams||[]).map(function(t){return '<h3 class="tname '+esc(t.avenue)+'">'+esc(t.name)+'</h3><div class="grid people">'+(t.members||[]).map(card).join('')+'</div>'}).join('');
@@ -418,4 +424,3 @@ addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint)
 </script>
 </body>
 </html>
-s
