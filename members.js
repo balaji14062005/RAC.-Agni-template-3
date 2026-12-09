@@ -15,6 +15,7 @@ window.MEMBERS = {
     { name: 'Rtr. Sadhana',        role: 'Joint Secretary' },
     { name: 'Rtr. Mahalakshmi A',  role: 'Treasurer' },
     { name: 'Rtr. Rahav',          role: 'PRO' },
+     { name: 'Rtr.  Nitheeshwar R',role: 'Associate PRO' },
     { name: 'Rtr. Vishnu Karnan',  role: 'Chief Sergeant-at-Arms' },
     { name: 'Rtr. Santhosh',       role: 'Deputy Sergeant-at-Arms' }
   ],
@@ -22,33 +23,33 @@ window.MEMBERS = {
   teams: [
     { name: 'Club service', avenue: 'a1', members: [
       { name: 'Rtr. Vidhya', role: 'Director' },
-      { name: 'Rtr. Harish', role: 'Member' }
+      { name: 'Rtr. Harish', role: 'Associate' }
     ]},
     { name: 'Community service', avenue: 'a2', members: [
       { name: 'Rtr. Prajeevan',     role: 'Director' },
-      { name: 'Rtr. Sherin Gritto', role: 'Member' }
+      { name: 'Rtr. Sherin Gritto', role: 'Associate' }
     ]},
     { name: 'International service', avenue: 'a4', members: [
       { name: 'Rtr. Nethan Reddy', role: 'Director' },
-      { name: 'Rtr. Manju Shri',   role: 'Member' }
+      { name: 'Rtr. Manju Shri',   role: 'Associate' }
     ]},
     { name: 'Professional service', avenue: 'a3', members: [
       { name: 'Rtr. Kulothungan', role: 'Director' },
-      { name: 'Rtr. Balaji',      role: 'Member' }
+      { name: 'Rtr. Balaji',      role: 'Associate' }
     ]},
     { name: 'Blood bank', avenue: '', members: [
       { name: 'Rtr. Mukesh',       role: 'Director' },
-      { name: 'Rtr. Kanha Muduli', role: 'Member' }
+      { name: 'Rtr. Kanha Muduli', role: 'Associate' }
     ]},
     { name: 'Creative team', avenue: '', members: [
       { name: 'Rtr. Maghalakshmi P', role: 'Director' },
-      { name: 'Rtr. Sri Durga',      role: 'Member' }
+      { name: 'Rtr. Sri Durga',      role: 'Associate' }
     ]},
     { name: 'Editorial team', avenue: '', members: [
       { name: 'Rtr. Tamizharasu K', role: 'Director' },
-      { name: 'Rtr. Tinu Aakash',   role: 'Member' },
-      { name: 'Rtr. Narendhiran',   role: 'Member' },
-      { name: 'Rtr. Sudharsan S',   role: 'Member' }
+      { name: 'Rtr. Tinu Aakash',   role: 'Associate' },
+      { name: 'Rtr. Narendhiran',   role: 'Associate' },
+      { name: 'Rtr. Sudharsan S',   role: 'Associate' }
     ]}
   ]
 };
