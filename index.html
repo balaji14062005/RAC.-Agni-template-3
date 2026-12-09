@@ -200,6 +200,31 @@ footer small{display:block;margin-top:var(--s1);font-size:var(--sm);line-height:
 /* Members without a photo keep the initials look */
 .mem .ph:not(.ok){background:linear-gradient(135deg,var(--blue),var(--cran));border:0}
 .mem .ph:not(.ok) figcaption{color:#fff;font-size:var(--s2);font-weight:800}
+/* ===== Mobile: medium-size text and tighter layout (phones only) ===== */
+@media(max-width:620px){
+  :root{--s1:1.25rem;--s2:1.75rem;--s3:2.5rem;--sm:.85rem;--gap:12px}
+  body{line-height:1.55}
+  .ch{padding-block:44px}
+  h2{max-width:none}
+  .lead{line-height:1.35}
+  .story{font-size:1.3rem;line-height:1.2}
+  .hero h1{max-width:9em}
+  .hero .logo{width:56px;height:56px}
+  .btn{padding:12px 22px}
+  .box{padding:18px;border-radius:20px}
+  .box h3{font-size:1.1rem}
+  .card .in{padding:14px}
+  .card h3{font-size:1.05rem}
+  .people{grid-template-columns:repeat(2,1fr);gap:10px}
+  .mem{padding:8px 8px 12px;border-radius:18px}
+  .mem .ph,.mem .pp{border-radius:12px;margin-bottom:8px}
+  .mem b{font-size:.92rem}
+  .mem .role{font-size:.78rem}
+  .soc{gap:6px;padding-top:8px;min-height:0}
+  .soc a,.soc i{width:32px;height:32px}
+  .tname{font-size:1.15rem}
+  .wall{--tile:190px}
+}
 </style>
 </head>
 <body>
@@ -318,7 +343,8 @@ function slot(k,alt,x,src){return '<figure class="ph'+(x||'')+'" data-key="'+k+'
 function load(f){
   if(f.dataset.done)return;f.dataset.done=1;
   var k=f.dataset.key,c=[];
-  if(f.dataset.src)c.push(encodeURI(f.dataset.src));
+  if(f.dataset.names){f.dataset.names.split('|').forEach(function(nm){['jpg','jpeg','png','webp','JPG','JPEG','PNG'].forEach(function(x){c.push(encodeURI('Images/members/'+nm+'.'+x))})})}
+  else if(f.dataset.src)c.push(encodeURI(f.dataset.src));
   else ['jpg','jpeg','JPG','JPEG','png','PNG','webp'].forEach(function(x){c.push('Images/'+k+'.'+x)});
   (function t(i){if(i>=c.length)return;var im=new Image();im.onload=function(){im.alt=f.dataset.alt;f.classList.add('ok');f.insertBefore(im,f.firstChild)};im.onerror=function(){t(i+1)};im.src=c[i]})(0);
 }
@@ -366,12 +392,13 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 var SVG='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">';
 var SOC=[['linkedin','LinkedIn','in'],['instagram','Instagram',SVG+'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'],['email','Email',SVG+'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'],['phone','Phone',SVG+'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>'],['x','X','X'],['github','GitHub','GH'],['facebook','Facebook','f'],['youtube','YouTube','YT'],['whatsapp','WhatsApp','WA'],['website','Website',SVG+'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>']];
 function slug(n){return String(n||'').replace(/^Rtr\.\s*/i,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+function names(n){var a=String(n||'').trim(),b=a.replace(/^Rtr\.\s*/i,''),sc=b.charAt(0).toUpperCase()+b.slice(1).toLowerCase(),l=[a,'Rtr. '+sc,'Rtr. '+b.replace(/\s+/g,'_'),'Rtr. '+b.toUpperCase(),'Rtr.'+b,b,slug(a),a.toLowerCase()],o=[];l.forEach(function(x){if(x&&o.indexOf(x)<0)o.push(x)});return o.join('|')}
 function card(m){
  var name=esc(m.name);
  var ini=String(m.name||'').replace(/^Rtr\.\s*/,'').split(/\s+/).slice(0,2).map(function(w){return w.charAt(0)}).join('').toUpperCase();
  var pic=m.img
  ?'<figure class="ph pro" data-key="'+esc(ini)+'" data-alt="'+name+'" data-src="Images/'+esc(m.img)+'"><figcaption>'+esc(ini)+'</figcaption></figure>'
- :'<figure class="ph pro" data-key="members/'+slug(m.name)+'" data-alt="'+name+'"><figcaption>'+esc(ini)+'</figcaption></figure>';
+ :'<figure class="ph pro" data-key="'+esc(ini)+'" data-names="'+esc(names(m.name))+'" data-alt="'+name+'"><figcaption>'+esc(ini)+'</figcaption></figure>';
  var soc=SOC.map(function(k){var v=m[k[0]];
   if(!v)return SHOW_EMPTY_LINKS?'<i title="'+k[1]+'" aria-hidden="true">'+k[2]+'</i>':'';
   var h=k[0]==='email'&&v.indexOf('mailto:')!==0?'mailto:'+v:k[0]==='phone'&&v.indexOf('tel:')!==0?'tel:'+String(v).replace(/[^\d+]/g,''):v;
