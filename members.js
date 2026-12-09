@@ -11,7 +11,7 @@ window.MEMBERS = {
 
   board: [
     { name: 'Rtr. Madhesh Ravi', role: 'President',
-      img: 'members/Rtr. Yogeshwaran_B.jpeg',
+      img: 'members/Rtr. Yogeshwaran_B.png',
       linkedin: 'https://www.linkedin.com/in/madhesh-ravi/',
       instagram: 'https://www.instagram.com/madhesh_ravii',
       phone: ' +91 63742 96043'
