@@ -35,7 +35,12 @@ window.MEMBERS = {
       instagram: 'https://www.instagram.com/sadhh__1011',
       phone: '+91 73056 72556' },
 
-    { name: 'Rtr. Mahalakshmi A', role: 'Treasurer' },
+    { name: 'Rtr. Mahalakshmi A', role: 'Treasurer',
+      img: "Rtr. Mahalakshmi.A.png",
+      linkedin: 'https://www.linkedin.com/in/mahalakshmi-a-288074403/',
+      instagram: 'https://www.instagram.com/_maha_me_',
+      phone: '+91  63836 22902'
+    },
 
     { name: 'Rtr. Rahav S', role: 'PRO',
       img: 'members/Rtr. Rahav.jpg',
@@ -55,7 +60,10 @@ window.MEMBERS = {
       instagram: 'https://www.instagram.com/_vishnu._.24',
       phone: '+91 63929 19650' },
 
-    { name: 'Rtr. Santhosh', role: 'Deputy Sergeant-at-Arms' }
+    { name: 'Rtr. Santhosh', role: 'Deputy Sergeant-at-Arms',
+      linkedin: 'https://www.linkedin.com/in/santhosh-kumar-748098328',
+      phone: '+91 63798 96007'
+    }
   ],
 
   teams: [
@@ -106,7 +114,11 @@ window.MEMBERS = {
     { name: 'Blood bank', avenue: '', members: [
       { name: 'Rtr. Mukesh', role: 'Director' },
 
-      { name: 'Rtr. Kanha Muduli', role: 'Associate' }
+      { name: 'Rtr. Kanha Muduli', role: 'Associate',
+        linkedin: 'https://www.linkedin.com/in/kanha-muduli-219822374/',
+        instagram: 'https://www.instagram.com/grey_._11',
+        phone: '+91  86106 24369'
+      }
     ]},
 
     { name: 'Creative team', avenue: '', members: [
@@ -117,6 +129,7 @@ window.MEMBERS = {
         phone: '+91 72007 95541' },
 
       { name: 'Rtr. Sri Durga K', role: 'Associate',
+        img: "Rtr.Sri Durga.jpg",
         linkedin: 'https://www.linkedin.com/in/sri-durga-kanniyappan-32053536b',
         instagram: 'https://www.instagram.com/srij_23',
         phone: '+91 63811 64924' }
