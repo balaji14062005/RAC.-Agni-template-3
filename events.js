@@ -69,7 +69,7 @@ window.EVENTS = [
   hosts: "Chairperson: Rtr. Vishnu Karnan. Speakers: Rtr. Madhesh Ravi, Rtr. Aaruhya Kumar, Rtr. Yogeshwaran B, Rtr. Rahav S and Rtr. Sadhana M.",
   impact: "About 700 students reached over two days, with awareness of Rotaract, hackathons, placements and project-based learning.",
   about: "A two-day workshop on opportunities within and beyond the curriculum, from Rotaract and community service to hackathons and placements.",
-  photos: []
+  photos: ["begin_workshop_1.jpg","begin_workshop_2.jpg","begin_workshop_3.jpg","begin_workshop_1.jpg"]
 },
 {
   id: "fizz",
