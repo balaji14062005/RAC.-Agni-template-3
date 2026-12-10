@@ -35,13 +35,6 @@ window.MEMBERS = {
       instagram: 'https://www.instagram.com/sadhh__1011',
       phone: '+91 73056 72556' },
 
-    { name: 'Rtr. Mahalakshmi A', role: 'Treasurer',
-      img: "Rtr. Mahalakshmi.A.png",
-      linkedin: 'https://www.linkedin.com/in/mahalakshmi-a-288074403/',
-      instagram: 'https://www.instagram.com/_maha_me_',
-      phone: '+91  63836 22902'
-    },
-
     { name: 'Rtr. Rahav S', role: 'PRO',
       img: 'members/Rtr. Rahav.jpg',
       linkedin: 'https://www.linkedin.com/in/rahav-sudarvel-751a55321',
@@ -63,6 +56,13 @@ window.MEMBERS = {
     { name: 'Rtr. Santhosh', role: 'Deputy Sergeant-at-Arms',
       linkedin: 'https://www.linkedin.com/in/santhosh-kumar-748098328',
       phone: '+91 63798 96007'
+    },
+
+     { name: 'Rtr. Mahalakshmi A', role: 'Treasurer',
+      img: "Rtr. Mahalakshmi.A.png",
+      linkedin: 'https://www.linkedin.com/in/mahalakshmi-a-288074403/',
+      instagram: 'https://www.instagram.com/_maha_me_',
+      phone: '+91  63836 22902'
     }
   ],
 
